@@ -4,8 +4,9 @@ stages:
     cmd: python src/stage_01_load_and_save.py -c config/config.yaml
     deps:
     - path: config\config.yaml
-      md5: 7c18f778aed77899df28638a143900ea
-      size: 451
+      hash: md5
+      md5: cd67e8748cdc2a8ee8ccb307bcbde0cc
+      size: 412
     - path: src\stage_01_load_and_save.py
       md5: fdff45fd7e644b8c5a24df8a827ea7e0
       size: 1561
@@ -14,17 +15,20 @@ stages:
       size: 918
     outs:
     - path: artifacts\raw_local_dir\data.csv
-      md5: ec75c505d6d95b87e6ac3b09fb18d617
-      size: 20710
+      hash: md5
+      md5: 3176867adfc66c11deeea70b45951356
+      size: 42749
   split_data:
     cmd: python src/stage_02_split_data.py -c config/config.yaml -p params.yaml
     deps:
     - path: artifacts\raw_local_dir\data.csv
-      md5: ec75c505d6d95b87e6ac3b09fb18d617
-      size: 20710
+      hash: md5
+      md5: 3176867adfc66c11deeea70b45951356
+      size: 42749
     - path: config\config.yaml
-      md5: 7c18f778aed77899df28638a143900ea
-      size: 451
+      hash: md5
+      md5: cd67e8748cdc2a8ee8ccb307bcbde0cc
+      size: 412
     - path: src\stage_02_split_data.py
       md5: 2b8064b1edbc460a0dbddb69973fd9ef
       size: 2363
@@ -37,23 +41,27 @@ stages:
         base.test_size: 0.2
     outs:
     - path: artifacts\split_data_dir\test.csv
-      md5: a1b038fe9ff7c1797f9790584900be5a
-      size: 4269
+      hash: md5
+      md5: d69927b4dd67f4c77115f10fe2e6e260
+      size: 8656
     - path: artifacts\split_data_dir\train.csv
-      md5: cd1d7b4b4557ee385f303034744b4458
-      size: 16595
+      hash: md5
+      md5: 5ecb531621bd136e24d8228d45908be6
+      size: 34255
   training:
     cmd: python src/stage_03_train.py -c config/config.yaml -p params.yaml
     deps:
     - path: config\config.yaml
-      md5: 7c18f778aed77899df28638a143900ea
-      size: 451
+      hash: md5
+      md5: cd67e8748cdc2a8ee8ccb307bcbde0cc
+      size: 412
     - path: src\stage_02_split_data.py
       md5: 2b8064b1edbc460a0dbddb69973fd9ef
       size: 2363
     - path: src\stage_03_train.py
-      md5: 33352263b439f87621c20f5780adc543
-      size: 4956
+      hash: md5
+      md5: 74f1aada2e7ee048599c50cc1c202357
+      size: 5396
     - path: src\utils\all_utils.py
       md5: c37dff7d0468e0debda77d8e61776d84
       size: 918
@@ -68,32 +76,40 @@ stages:
         model_params.random_forest.n_estimators: 100
     outs:
     - path: artifacts\model_dir\Random_Forest.pkl
-      md5: 756393438c04bf03463651e9e14448c9
-      size: 140178
+      hash: md5
+      md5: d7e0f8cd43b0e06b5d98f3f9588182bd
+      size: 139656
     - path: artifacts\model_dir\XGBoost.pkl
-      md5: 3e05ef3ad05363303a10aa15f74ad012
-      size: 115474
+      hash: md5
+      md5: 596fd55ef44b44ade890d0b05c8aa48b
+      size: 114361
   evaluate:
     cmd: python src/stage_04_evaluate.py -c config/config.yaml -p params.yaml
     deps:
     - path: artifacts\model_dir\Random_Forest.pkl
-      md5: 756393438c04bf03463651e9e14448c9
-      size: 140178
+      hash: md5
+      md5: d7e0f8cd43b0e06b5d98f3f9588182bd
+      size: 139656
     - path: artifacts\model_dir\XGBoost.pkl
-      md5: 3e05ef3ad05363303a10aa15f74ad012
-      size: 115474
+      hash: md5
+      md5: 596fd55ef44b44ade890d0b05c8aa48b
+      size: 114361
     - path: artifacts\split_data_dir\test.csv
-      md5: a1b038fe9ff7c1797f9790584900be5a
-      size: 4269
+      hash: md5
+      md5: d69927b4dd67f4c77115f10fe2e6e260
+      size: 8656
     - path: config\config.yaml
-      md5: 7c18f778aed77899df28638a143900ea
-      size: 451
+      hash: md5
+      md5: cd67e8748cdc2a8ee8ccb307bcbde0cc
+      size: 412
     - path: src\stage_03_train.py
-      md5: 33352263b439f87621c20f5780adc543
-      size: 4956
+      hash: md5
+      md5: 74f1aada2e7ee048599c50cc1c202357
+      size: 5396
     - path: src\stage_04_evaluate.py
-      md5: f9004dd41bcd2150dc4423c8d405c759
-      size: 5215
+      hash: md5
+      md5: 7492fe358c99a55e83ab851c7e39ca28
+      size: 4758
     - path: src\utils\all_utils.py
       md5: c37dff7d0468e0debda77d8e61776d84
       size: 918
@@ -102,7 +118,8 @@ stages:
       md5: d4a98995d9931e10056c5a3e3175d1d0
       size: 107
     - path: artifacts\report_dir\xgb_score.json
-      md5: 745f147a509d80851c9fd21570feec6d
+      hash: md5
+      md5: f39e506ffdf02480b53c2add5130ae71
       size: 107
   predict:
     cmd: python src/app.py
@@ -128,3 +145,27 @@ stages:
     - path: src\utils\all_utils.py
       md5: c37dff7d0468e0debda77d8e61776d84
       size: 918
+  drift:
+    cmd: python src/stage_05_drift.py -c config/config.yaml
+    deps:
+    - path: artifacts/model_dir/Random_Forest.pkl
+      hash: md5
+      md5: d7e0f8cd43b0e06b5d98f3f9588182bd
+      size: 139656
+    - path: artifacts/model_dir/XGBoost.pkl
+      hash: md5
+      md5: 596fd55ef44b44ade890d0b05c8aa48b
+      size: 114361
+    - path: artifacts/split_data_dir/test.csv
+      hash: md5
+      md5: d69927b4dd67f4c77115f10fe2e6e260
+      size: 8656
+    - path: src/stage_05_drift.py
+      hash: md5
+      md5: 45854e4d12c31102516ded12eea611d2
+      size: 2788
+    outs:
+    - path: artifacts/drift_report/drift_report.json
+      hash: md5
+      md5: f4845d51311722fd13594c1a223a551f
+      size: 1441
