@@ -1,0 +1,57 @@
+{
+    "Gender": {
+        "type": "categorical",
+        "p_value": 0.501828104203532,
+        "drift_detected": false
+    },
+    "Married": {
+        "type": "categorical",
+        "p_value": 0.1828793582965647,
+        "drift_detected": false
+    },
+    "Dependents": {
+        "type": "categorical",
+        "p_value": 0.7937201693323991,
+        "drift_detected": false
+    },
+    "Education": {
+        "type": "categorical",
+        "p_value": 0.8035185105182181,
+        "drift_detected": false
+    },
+    "Self_Employed": {
+        "type": "categorical",
+        "p_value": 0.8818014802734553,
+        "drift_detected": false
+    },
+    "ApplicantIncome": {
+        "type": "numerical",
+        "p_value": 0.1452293653735909,
+        "drift_detected": false
+    },
+    "CoapplicantIncome": {
+        "type": "numerical",
+        "p_value": 0.9992781707455006,
+        "drift_detected": false
+    },
+    "LoanAmount": {
+        "type": "numerical",
+        "p_value": NaN,
+        "drift_detected": false
+    },
+    "Loan_Amount_Term": {
+        "type": "numerical",
+        "p_value": NaN,
+        "drift_detected": false
+    },
+    "Credit_History": {
+        "type": "numerical",
+        "p_value": NaN,
+        "drift_detected": false
+    },
+    "Property_Area": {
+        "type": "categorical",
+        "p_value": 0.7286044124800977,
+        "drift_detected": false
+    }
+}
